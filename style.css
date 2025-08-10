@@ -1,0 +1,544 @@
+
+
+/* Dark mode styles */
+.dark-mode {
+  background: #181c24;
+  color: #e0e6f6;
+}
+
+.dark-mode .container,
+.dark-mode .auth-container,
+.dark-mode .settings-container,
+.dark-mode .referral-box,
+.dark-mode header {
+  background: #23283a;
+  color: #e0e6f6;
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+  background: #23283a;
+  color: #e0e6f6;
+  border: 1px solid #3a4060;
+}
+
+.dark-mode button {
+  background: #2d3652;
+  color: #e0e6f6;
+  border: none;
+}
+
+.dark-mode .stat-box {
+  background: #23283a;
+  color: #e0e6f6;
+}
+
+/* Toggle Switch Styles */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 24px;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #fff;
+  transition: .4s;
+  border-radius: 50%;
+}
+input:checked + .slider {
+  background-color: #3498db;
+}
+input:checked + .slider:before {
+  transform: translateX(26px);
+  background-color: #23283a;
+}
+ body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #1a2980, #26d0ce);
+        background-attachment: fixed;
+        color: #333;
+        min-height: 100vh;
+      }
+
+      header {
+        background: rgba(44, 62, 80, 0.9);
+        color: white;
+        padding: 15px;
+        text-align: center;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      nav button {
+        margin: 4px;
+        padding: 6px 10px;
+        background: #34495e;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 14px;
+      }
+
+      nav button:hover {
+        background: #2c3e50;
+        transform: translateY(-2px);
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 15px auto;
+        background: rgba(105, 101, 101, 0.95);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      h2,
+      h3,
+      h4,
+      h5 {
+        color: #2c3e50;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 8px;
+        font-size: 1.3em;
+        margin-top: 15px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: center;
+      }
+
+      th {
+        background: #2c3e50;
+        color: white;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f8f9fa;
+      }
+
+      tr:hover {
+        background-color: #f1f1f1;
+        cursor: pointer;
+      }
+
+      .auth-container {
+        max-width: 350px;
+        margin: 50px auto;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        text-align: center;
+      }
+
+      .auth-container input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      .auth-container label {
+        display: block;
+        font-size: 13px;
+        text-align: left;
+        margin: 8px 0 4px;
+      }
+
+      .withdraw-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0;
+      }
+
+      .amount-btn {
+        padding: 8px 12px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.3s;
+        flex: 1 0 calc(25% - 8px);
+        min-width: 70px;
+      }
+
+      .amount-btn:hover {
+        background-color: #2980b9;
+        transform: translateY(-2px);
+      }
+
+      #withdraw-plan {
+        padding: 8px;
+        width: 100%;
+        margin-bottom: 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+     
+
+      #user-balance {
+        color: #27ae60;
+        font-weight: bold;
+        font-size: 1.1em;
+      }
+
+      .auth-container .toggle {
+        color: #3498db;
+        cursor: pointer;
+        text-decoration: underline;
+        font-size: 14px;
+      }
+
+      button {
+        padding: 10px 20px;
+        background: #27ae60;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.3s;
+        margin: 8px 0;
+      }
+
+      button:hover {
+        background: #219150;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .admin-panel {
+        border: 2px dashed #999;
+        padding: 15px;
+        margin-top: 20px;
+        background: #fefefe;
+        border-radius: 8px;
+      }
+      .result-message {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+.success {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+}
+
+      .history-log {
+        font-size: 13px;
+        background: #f8f8f8;
+        padding: 12px;
+        border-radius: 4px;
+        margin-bottom: 12px;
+        max-height: 150px;
+        overflow-y: auto;
+        border: 1px solid #eee;
+      }
+
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 12px;
+        font-family: Arial;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        min-height: 80px;
+        font-size: 14px;
+      }
+
+      .select-btn {
+        padding: 5px 10px;
+        background-color: #27ae60;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 13px;
+      }
+
+      .select-btn:hover {
+        background-color: #219150;
+        transform: translateY(-1px);
+      }
+
+      .settings-container {
+        max-width: 500px;
+        margin: 20px auto;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .settings-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .settings-form label {
+        font-weight: 600;
+        color: #2c3e50;
+      }
+
+      .settings-form input {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .settings-message {
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 5px;
+        text-align: center;
+        display: none;
+      }
+
+      .success {
+        background-color: #d4edda;
+        color: #155724;
+      }
+
+      .error {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+      /* balance deduction display after safelock removal */
+#user-balance {
+    transition: color 0.3s ease;
+}
+
+#safelock-log table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+#safelock-log th {
+    background-color: #2c3e50;
+    color: white;
+    padding: 8px;
+    text-align: left;
+}
+
+#safelock-log td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+#safelock-log tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+      /* New referral styles */
+      .referral-box {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        border: 1px solid #eee;
+      }
+
+      .referral-code {
+        background: #2c3e50;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 5px;
+        font-family: monospace;
+        font-size: 18px;
+        text-align: center;
+        margin: 10px 0;
+        cursor: pointer;
+      }
+
+      .referral-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+      }
+
+      .stat-box {
+        background: white;
+        padding: 10px;
+        border-radius: 5px;
+        text-align: center;
+        flex: 1;
+        margin: 0 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-value {
+        font-size: 24px;
+        font-weight: bold;
+        color: #27ae60;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: #7f8c8d;
+      }
+
+      .copy-message {
+        color: #27ae60;
+        font-size: 12px;
+        text-align: center;
+        margin-top: 5px;
+        display: none;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .container,
+      .auth-container {
+        animation: fadeIn 0.5s ease-out;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 12px;
+          margin: 10px;
+        }
+
+        .amount-btn {
+          flex: 1 0 calc(50% - 8px);
+        }
+
+        th,
+        td {
+          padding: 8px;
+          font-size: 13px;
+        }
+
+        .referral-stats {
+          flex-direction: column;
+        }
+
+        .stat-box {
+          margin: 5px 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .auth-container {
+          margin: 20px auto;
+          padding: 15px;
+        }
+
+        nav button {
+          padding: 5px 8px;
+          font-size: 12px;
+        }
+      }
+      /* Mobile Responsiveness Overrides (Add this AFTER your existing CSS) */
+@media (max-width: 768px) {
+  /* Force full-width containers */
+  .auth-container {
+    width: 90% !important;
+    margin: 20px auto !important;
+    padding: 15px !important;
+  }
+
+  /* Stack form elements vertically */
+  .auth-container input,
+  .auth-container button {
+    width: 100% !important;
+    box-sizing: border-box;
+    margin: 10px 0 !important;
+  }
+
+  /* Adjust header for mobile */
+  header {
+    padding: 10px 5px !important;
+  }
+
+  /* Prevent horizontal scrolling */
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Larger tap targets for mobile */
+  button {
+    padding: 12px !important;
+    min-height: 44px !important; /* Apple's recommended minimum */
+  }
+
+  /* Font size adjustments */
+  body {
+    font-size: 15px !important;
+  }
+}

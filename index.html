@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js"></script>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <title>LegitInvest</title>
+    <style>
+      body {
+  margin: 0;
+  padding: 0;
+  background-image: url('images/coingrow.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: Arial, sans-serif;
+}
+/* Default styles (for larger screens) */
+body {
+  font-size: 16px;
+}
+
+/* Tablets (768px and below) */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+/* Mobile devices (576px and below) */
+@media (max-width: 576px) {
+  body {
+    font-size: 12px;
+  }
+}
+
+
+    </style>
+  </head>
+  <body>
+
+    <!-- AUTH SECTION -->
+    <div id="auth" class="auth-container">
+      <h2 id="auth-title">Login</h2>
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+      <div id="referral-field" style="display: none">
+        <input
+          type="text"
+          id="referral-code"
+          placeholder="Referral Code (optional)"
+        />
+      </div>
+      <div style="
+  position: fixed;
+  top: 0; left: 0; 
+  width: 100vw; 
+  height: 100vh; 
+  background-color: rgba(0, 0, 0, 0.5); 
+  z-index: -1;">
+</div>
+
+      <label
+        ><input type="checkbox" onclick="togglePassword()" /> Show
+        Password</label>
+      
+      <button onclick="handleAuth()">Login</button>
+      <span class="toggle" onclick="toggleAuth()"
+        >Don't have an account? Sign up</span
+      >
+      <p style="color: #3498db; cursor: pointer" onclick="showResetBox()">
+        Forgot password?
+      </p>
+
+      <!-- Password Reset -->
+      <div id="reset-box" style="display: none; margin-top: 15px">
+        <h4>🔑 Reset Password</h4>
+        <input type="text" id="reset-user" placeholder="Username" />
+        <input type="password" id="new-pass" placeholder="New Password" />
+        <button onclick="resetPassword()">Reset</button>
+      </div>
+    </div>
+    <!-- DASHBOARD -->
+    <div id="dashboard" style="display: none">
+      <header>
+        <h1>My CoGrow Dashboard</h1>
+        <p>Welcome, <span id="user-display"></span></p>
+        <p>Balance: ₦<span id="user-balance">0</span></p>
+        <nav>
+          <button onclick="showSection('dashboard')">Dashboard</button>
+          <button onclick="showSection('payment')">Payment</button>
+          <button onclick="showSection('safelock')">Safe Lock</button>
+          <button onclick="showSection('settings')">Settings</button>
+          <button onclick="showSection('about')">About</button>
+          <button onclick="showSection('withdraw')">Withdraw</button>
+          <button onclick="logout()">Logout</button>
+        </nav>
+      </header>
+
+      <div class="container">
+        <h2>📊 Investment Plans</h2>
+        <table id="plans-table">
+          <thead>
+            <tr>
+              <th>Plan</th>
+              <th>Amount</th>
+              <th>Weekly Return</th>
+              <th>Duration</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="plans-body"></tbody>
+        </table>
+
+        <h3>📜 Investment History</h3>
+        <div id="history-log" class="history-log">No investments yet.</div>
+  
+
+
+
+        <!-- ADMIN PANEL -->
+        <div class="admin-panel" id="admin-panel" style="display: none">
+          <h3>🔐 Admin Panel</h3>
+          <div id="user-list">Loading users...</div>
+   <h4>🔑 User Password Reset</h4>
+<div class="admin-controls">
+    <select id="password-user-select">
+        <option value="">Select User</option>
+    </select>
+    <input type="password" id="new-user-password" placeholder="New Password">
+    <button onclick="adminChangePassword()">Reset Password</button>
+    <div id="password-change-result" class="result-message"></div>
+</div>
+<div id="admin-credit-section" style="border: 1px solid #ccc; padding: 15px; border-radius: 8px;">
+    <h3>Credit User Balance</h3>
+    <input type="text" id="creditUsername" placeholder="Enter username"><br><br>
+    <input type="number" id="creditAmount" placeholder="Enter amount"><br><br>
+    <button onclick="creditUserBalance()">Credit Balance</button>
+</div>
+
+          <h4>📢 Broadcast Message</h4>
+          <textarea
+            id="admin-message"
+            rows="3"
+            placeholder="Type your message here..."
+          ></textarea>
+          <button onclick="broadcastMessage()">Send Message</button>
+
+          <h4>📄 Platform Logs</h4>
+          <h5>Investments</h5>
+          <div id="admin-investments" class="history-log">No data</div>
+          <h5>Withdrawals</h5>
+          <div id="admin-withdrawals" class="history-log">No data</div>
+          <h5>Referrals</h5>
+          <div id="admin-referrals" class="history-log">No data</div>
+          <h5>Safe Locks</h5>
+          <div id="admin-safelocks" class="history-log">No data</div>
+        </div>
+      </div>
+    </div>
+    <!-- SAFE LOCK PAGE -->
+    <div id="safelock" class="container" style="display: none">
+      <h2>🔒 Safe Lock</h2>
+      <p>
+        Lock any amount from ₦10,000 and earn based on duration. Select your
+        plan:
+      </p>
+
+      <input
+        type="number"
+        id="safelock-amount"
+        placeholder="Enter amount (min ₦10,000)"
+        oninput="previewSafeLock()"
+      />
+      <select id="safelock-duration" onchange="previewSafeLock()">
+        <option value="">-- Select Duration --</option>
+        <option value="1">1 Week (10%)</option>
+        <option value="2">2 Weeks (25%)</option>
+        <option value="4">4 Weeks (35%)</option>
+        <option value="12">12 Weeks (60%)</option>
+        <option value="24">24 Weeks (120%)</option>
+      </select>
+
+      <p
+        id="safelock-preview"
+        style="font-size: 14px; color: rgb(209, 219, 209); margin-bottom: 10px"
+      ></p>
+
+      <button onclick="startSafeLock()">Lock Now</button>
+      <div id="safelock-log" class="history-log">No safe locks yet.</div>
+      <button onclick="showSection('dashboard')">← Back to Dashboard</button>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="container" style="display: none">
+      <h2>📘 About CoGrow</h2>
+      <p>At CoGrow,we don't promise outragious interest we won't be able to pay. we believe everyone deserves access to clear, actionable market insights—whether you're a first-time investor or a seasoned trader.
+         Founded in 2020, our mission is to demystify the stock market with:
+
+✅ Real-Time Data & Analysis – Accurate market trends, stock screeners, and portfolio tools.
+✅ Education-First Approach – Unbiased guides, tutorials, and glossaries for all skill levels.
+✅ Community-Driven Insights – Join thousands of investors sharing strategies and ideas.
+
+Why Trust Us?
+Expert-Backed: Our team combines 5 years of Wall Street experience with fintech innovation.
+
+Transparent: No hidden fees or sponsored hype—just data-driven recommendations.
+
+Mobile-Optimized: Track your portfolio anytime, anywhere.
+
+"Investing isn’t just about numbers—it’s about your goals. We’re here to help you navigate the market with confidence. 
+       With as little as ₦10,000, anyone can begin their journey to financial independence.</p>
+       <div>
+        <h2>💼 Why Invest?</h2>
+        <p>
+          Saving money is important, but inflation reduces its value over time. 
+          Safelocking helps your money work for you, generating returns that outpace inflation and build wealth. 
+          Whether you're preparing for emergencies, planning retirement, or saving for a goal, 
+          investing helps you get there faster.
+        </p>
+        <div>
+          <h2>🔐 Security & Trust</h2>
+          <p>
+            We prioritize the safety of your funds and data. Every transaction is encrypted, and our
+            platform is protected by multiple layers of security. Your account and investment history
+            are securely stored using modern web technologies.
+            Our referral system also rewards users who invite friends to grow with us, creating a strong
+            and supportive community.
+          </p>
+          <div>
+            <h2>🚀 Our Approach</h2>
+            <p>
+              CoGrow offers a range of fixed-return investment plans tailored to different financial goals. 
+              Each plan includes:
+              <ul>
+                <li>Low entry points – start with as little as ₦10,000</li>
+                <li>Guaranteed weekly returns – predictable earnings you can count on</li>
+                <li>Flexible durations – from 1 to 4 weeks</li>
+                <li>Safe Lock options – earn more by locking in your funds</li>
+                <li>We promise return on safelocking that is not unrealiseable,
+                  we want this community to outlast us, so will give reasonable interest.
+                </li>
+                <li>We only charge 10% of your withdrwal, we use this to maintain the website and other Contingencies</li>
+              </ul>
+             All transactions are recorded, and your balances are always visible. 
+             We operate with full transparency so you can make informed decisions.
+            </p>
+          </div>
+        </div>
+      </div>
+      <button onclick="showSection('dashboard')"> Back to Dashboard</button>
+    </div>
+
+     <!-- PAYMENT PAGE -->
+    <div id="payment" class="container" style="display: none">
+      <h2>💳 Welcome to Make Payment</h2>
+      <input type="number" id="pay-amount" placeholder="Amount (₦)" />
+      <input type="text" placeholder="Card Number" />
+      <input type="text" placeholder="Expiry" />
+      <input type="text" placeholder="CVV" />
+      <div
+        id="payment-plan-info"
+        style="margin: 10px 0; font-weight: bold"
+      ></div>
+      <button onclick="processPayment()">Confirm Payment</button>
+      <div id="payment-log" class="history-log"></div>
+      <button onclick="showSection('dashboard')">← Back to Dashboard</button>
+    </div>
+    <!-- WITHDRAW PAGE -->
+    <div id="withdraw" class="container" style="display: none">
+      <h2>💸 Withdraw</h2>
+
+      <!-- Plan Selection Dropdown -->
+      <select id="withdraw-plan" onchange="updateWithdrawDay()">
+        <option value="">-- Select Your Plan --</option>
+        <option value="Starter Plan">Starter Plan</option>
+        <option value="Growth Plan">Growth Plan</option>
+        <option value="Pro Plan">Pro Plan</option>
+        <option value="Elite Plan">Elite Plan</option>
+        <option value="Master Plan">Master Plan</option>
+      </select>
+
+      <div
+        id="withdraw-day-info"
+        style="margin: 10px 0; font-style: italic; color: #666"
+      ></div>
+
+      <!-- Amount Buttons -->
+      <div class="withdraw-buttons">
+        <button class="amount-btn" data-amount="5000">₦5,000</button>
+        <button class="amount-btn" data-amount="10000">₦10,000</button>
+        <button class="amount-btn" data-amount="15000">₦15,000</button>
+        <button class="amount-btn" data-amount="20000">₦20,000</button>
+        <button class="amount-btn" data-amount="30000">₦30,000</button>
+        <button class="amount-btn" data-amount="50000">₦50,000</button>
+        <button class="amount-btn" data-amount="100000">₦100,000</button>
+        <button class="amount-btn" data-amount="200000">₦200,000</button>
+      </div>
+
+      <input
+        type="number"
+        id="withdraw-amount"
+        placeholder="Enter amount"
+        min="5000"
+        step="1000"
+      />
+      <button onclick="withdraw()">Withdraw</button>
+      <div id="withdraw-message" style="margin-top: 10px"></div>
+      <button onclick="showSection('dashboard')">← Back to Dashboard</button>
+    </div>
+
+    <!-- SETTINGS PAGE -->
+    <div id="settings" class="container" style="display: none">
+      <h2>⚙️ Account Settings</h2>
+
+      <!-- Dark Mode Toggle -->
+      <div style="margin-bottom: 25px;">
+        <label style="font-size:16px; font-weight:500; margin-right:10px;">Dark Mode</label>
+        <label class="switch">
+          <input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode()">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="settings-container">
+        <h3>Change Password</h3>
+        <div class="settings-form">
+          <div class="form-group">
+            <label for="current-password">Current Password</label>
+            <input
+              type="password"
+              id="current-password"
+              placeholder="Enter current password"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="new-password">New Password</label>
+            <input
+              type="password"
+              id="new-password"
+              placeholder="Enter new password"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password">Confirm New Password</label>
+            <input
+              type="password"
+              id="confirm-password"
+              placeholder="Confirm new password"
+            />
+          </div>
+
+          <button onclick="changePassword()">Change Password</button>
+
+          <div id="password-message" class="settings-message"></div>
+        </div>
+      </div>
+
+      <button onclick="showSection('dashboard')">← Back to Dashboard</button>
+    </div>
+
+    <!-- REFERRAL SECTION -->
+    <div class="container" id="referral-box" style="display: none">
+      <h2>👥 My Referral Program</h2>
+
+      <div class="referral-box">
+        <h3>Your Referral Code</h3>
+        <div
+          class="referral-code"
+          id="user-referral-code"
+          onclick="copyReferralCode()"
+        >
+          Loading...
+        </div>
+        <div class="copy-message" id="copy-message">Copied to clipboard!</div>
+
+        <div class="referral-stats">
+          <div class="stat-box">
+            <div class="stat-value" id="referral-count">0</div>
+            <div class="stat-label">Referrals</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">₦<span id="referral-earnings">0</span></div>
+            <div class="stat-label">Earnings</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">₦1000</div>
+            <div class="stat-label">Per Referral</div>
+          </div>
+        </div>
+
+        <p style="margin-top: 15px; font-size: 14px">
+          Share your referral code with friends and earn ₦1000 for each
+          successful signup!
+        </p>
+      </div>
+
+      <h3 style="margin-top: 20px">My Referrals</h3>
+      <div id="referral-list" class="history-log">No referrals yet.</div>
+    </div>
+    <!-- Logout Confirmation Modal -->
+    <div id="logout-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.4); z-index:9999; justify-content:center; align-items:center;">
+      <div style="background:#fff; padding:30px 20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.2); text-align:center; max-width:300px; margin:auto;">
+        <h3 style="margin-bottom:20px;">Do you want to logout?</h3>
+        <button id="logout-yes" style="margin:0 10px; padding:8px 20px; background:#3498db; color:#fff; border:none; border-radius:4px; cursor:pointer;">YES</button>
+        <button id="logout-no" style="margin:0 10px; padding:8px 20px; background:#ccc; color:#333; border:none; border-radius:4px; cursor:pointer;">NO</button>
+      </div>
+    </div>
+  </body>
+</html>
